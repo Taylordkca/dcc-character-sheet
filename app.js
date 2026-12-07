@@ -3647,6 +3647,10 @@ let pendingLibrarySkill = null;
 const libraryDetailKeys = ["tags","limitations","description","rank5","rank10","rank15","manaCost","cooldown","duration","range","damageEffect","favored","aiFavor"];
 const libraryKey = "dcc-private-skill-library-v1";
 let privateLibrary = [];
+let builtInLibrary = [];
+let libraryLoadError = false;
+const templateKey = x => x.type+":"+x.name.toLowerCase();
+function allSkillTemplates(){ return [...new Map([...builtInLibrary,...privateLibrary].map(x=>[templateKey(x),x])).values()]; }
 try { privateLibrary = JSON.parse(localStorage.getItem(libraryKey) || "[]"); if (!Array.isArray(privateLibrary)) privateLibrary = []; } catch (_) {}
 function installLibrarySearch(id, edit) {
     const field = document.getElementById(id);
@@ -3656,15 +3660,15 @@ function installLibrarySearch(id, edit) {
         const q = field.value.trim().toLowerCase(); results.replaceChildren();
         if (!edit) pendingLibrarySkill = null;
         if (!q) { results.hidden = true; return; }
-        const matches = privateLibrary.filter(x => [x.name,...(x.aliases || [])].some(n => n.toLowerCase().includes(q))).slice(0,12);
+        const matches = allSkillTemplates().filter(x => [x.name,...(x.aliases || [])].some(n => n.toLowerCase().includes(q))).slice(0,12);
         for (const entry of matches) {
             const b = document.createElement("button"); b.type = "button"; b.textContent = entry.name + " · " + entry.type;
             b.onclick = () => {
                 if (edit) {
                     for (const key of ["name","type","source","stat",...libraryDetailKeys]) {
-                        if (skillEditFields[key] && entry[key] !== undefined) document.getElementById(skillEditFields[key]).value = entry[key];
+                        if (skillEditFields[key]) document.getElementById(skillEditFields[key]).value = entry[key] ?? "";
                     }
-                    if (entry.tags) { editingSkillTags = [...entry.tags]; renderSelectedSkillTags(); }
+                    editingSkillTags = [...(entry.tags || [])]; renderSelectedSkillTags();
                 } else {
                     pendingLibrarySkill = entry;
                     for (const key of ["name","type","source","stat"]) if (entry[key] !== undefined) document.getElementById("skill"+key[0].toUpperCase()+key.slice(1)).value = entry[key];
@@ -3679,7 +3683,7 @@ function installLibrarySearch(id, edit) {
 }
 installLibrarySearch("skillName",false); installLibrarySearch("editSkillName",true);
 const libraryInput = document.getElementById("privateLibraryInput");
-function libraryStatus(){document.getElementById("privateLibraryStatus").textContent=privateLibrary.length+" private templates loaded";}
+function libraryStatus(){document.getElementById("privateLibraryStatus").textContent=(libraryLoadError ? "RAW library failed to load" : builtInLibrary.length ? builtInLibrary.length+" built-in templates" : "Loading RAW library…")+" · "+privateLibrary.length+" imported";}
 libraryInput.addEventListener("change",async()=>{
     try {
         const merged = new Map(privateLibrary.map(x=>[x.type+":"+x.name.toLowerCase(),x]));
@@ -3693,3 +3697,19 @@ libraryInput.addEventListener("change",async()=>{
 });
 document.getElementById("privateLibraryExport").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(privateLibrary,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="dcc-private-library.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 libraryStatus();
+
+async function loadBuiltInLibrary(){
+  try {
+    const groups = await Promise.all(["raw-skills.json","raw-spells.json"].map(async name=>{
+      const response = await fetch("libraries/"+name+"?v=0131");
+      if(!response.ok) throw new Error(name+": "+response.status);
+      const entries=await response.json();
+      if(!Array.isArray(entries)||entries.some(x=>!x||typeof x.name!=="string"||!["Skill","Spell"].includes(x.type))) throw new Error("Invalid RAW library");
+      return entries;
+    }));
+    builtInLibrary=groups.flat();
+    for(const id of ["skillName","editSkillName"]){const field=document.getElementById(id);if(document.activeElement===field && field.value.trim())field.dispatchEvent(new Event("input"));}
+  } catch(error){libraryLoadError=true;console.error("RAW library load failed",error);}
+  libraryStatus();
+}
+loadBuiltInLibrary();
