@@ -1904,3 +1904,5 @@ main { position:relative; }
 #dyingBlocks span.active { background:#b51e2c; color:white; }
 .dying-actions { display:flex; gap:8px; margin-top:8px; }
 .dying-actions button:disabled { opacity:.45; cursor:default; }
+
+.library-results {display:grid; gap:4px; margin-top:4px;} .library-results[hidden]{display:none;} .library-results button{text-align:left;white-space:normal;}

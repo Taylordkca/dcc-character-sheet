@@ -576,6 +576,7 @@ cancelSkillButton.addEventListener("click", function () {
 // CLEAR FORM
 
 function clearSkillForm() {
+    pendingLibrarySkill = null;
 
     document.getElementById("skillName").value = "";
     document.getElementById("skillType").value = "Skill";
@@ -640,6 +641,10 @@ saveSkillButton.addEventListener("click", function () {
         enhancedRankNote: ""
     };
 
+    const template = pendingLibrarySkill;
+    if (template && template.name === name) {
+        for (const key of libraryDetailKeys) if (template[key] !== undefined) newSkill[key] = structuredClone(template[key]);
+    }
     character.skills.push(newSkill);
 
     saveCharacter();
@@ -3636,3 +3641,55 @@ function expandSheetSection12(key) {
   document.getElementById(id).addEventListener("click", () => expandSheetSection12(section), true);
 });
 renderSkills(); renderInventory(); renderHotlist();
+
+// Private skill library, independent of character saves.
+let pendingLibrarySkill = null;
+const libraryDetailKeys = ["tags","limitations","description","rank5","rank10","rank15","manaCost","cooldown","duration","range","damageEffect","favored","aiFavor"];
+const libraryKey = "dcc-private-skill-library-v1";
+let privateLibrary = [];
+try { privateLibrary = JSON.parse(localStorage.getItem(libraryKey) || "[]"); if (!Array.isArray(privateLibrary)) privateLibrary = []; } catch (_) {}
+function installLibrarySearch(id, edit) {
+    const field = document.getElementById(id);
+    const results = document.createElement("div"); results.className = "library-results"; results.hidden = true;
+    field.after(results);
+    function search() {
+        const q = field.value.trim().toLowerCase(); results.replaceChildren();
+        if (!edit) pendingLibrarySkill = null;
+        if (!q) { results.hidden = true; return; }
+        const matches = privateLibrary.filter(x => [x.name,...(x.aliases || [])].some(n => n.toLowerCase().includes(q))).slice(0,12);
+        for (const entry of matches) {
+            const b = document.createElement("button"); b.type = "button"; b.textContent = entry.name + " · " + entry.type;
+            b.onclick = () => {
+                if (edit) {
+                    for (const key of ["name","type","source","stat",...libraryDetailKeys]) {
+                        if (skillEditFields[key] && entry[key] !== undefined) document.getElementById(skillEditFields[key]).value = entry[key];
+                    }
+                    if (entry.tags) { editingSkillTags = [...entry.tags]; renderSelectedSkillTags(); }
+                } else {
+                    pendingLibrarySkill = entry;
+                    for (const key of ["name","type","source","stat"]) if (entry[key] !== undefined) document.getElementById("skill"+key[0].toUpperCase()+key.slice(1)).value = entry[key];
+                }
+                results.hidden = true;
+            }; results.append(b);
+        }
+        results.hidden = !matches.length;
+    }
+    field.addEventListener("input",search);
+    document.addEventListener("click",e=>{if(e.target!==field&&!results.contains(e.target))results.hidden=true;});
+}
+installLibrarySearch("skillName",false); installLibrarySearch("editSkillName",true);
+const libraryInput = document.getElementById("privateLibraryInput");
+function libraryStatus(){document.getElementById("privateLibraryStatus").textContent=privateLibrary.length+" private templates loaded";}
+libraryInput.addEventListener("change",async()=>{
+    try {
+        const merged = new Map(privateLibrary.map(x=>[x.type+":"+x.name.toLowerCase(),x]));
+        for(const file of libraryInput.files){
+            const data=JSON.parse(await file.text()); const entries=Array.isArray(data)?data:data.entries;
+            if(!Array.isArray(entries))throw Error("Expected an array of entries");
+            for(const x of entries){if(!x||typeof x.name!=="string"||!x.name.trim()||!["Skill","Spell"].includes(x.type)|| (x.aliases && (!Array.isArray(x.aliases)||x.aliases.some(a=>typeof a!=="string"))) || (x.tags && (!Array.isArray(x.tags)||x.tags.some(a=>typeof a!=="string"))))throw Error("Invalid library entry"); merged.set(x.type+":"+x.name.toLowerCase(),x);}
+        }
+        const next=[...merged.values()]; localStorage.setItem(libraryKey,JSON.stringify(next)); privateLibrary=next; libraryStatus();
+    }catch(e){alert("Library import failed: "+e.message);}finally{libraryInput.value="";}
+});
+document.getElementById("privateLibraryExport").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(privateLibrary,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="dcc-private-library.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+libraryStatus();
