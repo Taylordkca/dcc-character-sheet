@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>v1.3.1 · DCC Character Sheet</title>
+    <title>v1.3.2 · DCC Character Sheet</title>
 
-    <link rel="stylesheet" href="style.css?v=0131">
+    <link rel="stylesheet" href="style.css?v=0132">
 </head>
 
 <body>
@@ -39,6 +39,15 @@
         hidden
     >
 </div>
+<section class="shared-skill-library">
+    <h2>SKILL &amp; SPELL LIBRARY</h2>
+    <p id="privateLibraryStatus" aria-live="polite"></p>
+    <div class="library-transfer-actions">
+        <button type="button" id="privateLibraryExport">EXPORT CUSTOM LIBRARY</button>
+        <button type="button" id="privateLibraryImport">IMPORT CUSTOM LIBRARY</button>
+        <input id="privateLibraryInput" type="file" accept=".json,application/json" multiple hidden>
+    </div>
+</section>
 
     </div>
 
@@ -340,7 +349,7 @@
     <div id="skillForm" class="skill-form" hidden>
 
         <h3>NEW SKILL / SPELL</h3>
-        <div class="skill-form-actions"><label>IMPORT CUSTOM LIBRARY <input id="privateLibraryInput" type="file" accept=".json,application/json" multiple></label><button type="button" id="privateLibraryExport">EXPORT LIBRARY</button><span id="privateLibraryStatus"></span></div>
+
 
         <div class="skill-form-grid">
 
@@ -981,7 +990,7 @@
 
 </aside>
 
-    <script src="app.js?v=0131"></script>
+    <script src="app.js?v=0132"></script>
 
 </body>
 

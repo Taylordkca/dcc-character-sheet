@@ -2262,6 +2262,7 @@ const returnToCharactersButton =
     document.getElementById("returnToCharacters");
 
 function renderCharacterLibrary() {
+    if (typeof refreshSharedLibraryStatus === "function") refreshSharedLibraryStatus();
     characterLibraryCards.replaceChildren();
 
     characterLibrary.characters.forEach(entry => {
@@ -2352,6 +2353,7 @@ function selectCharacter(characterId) {
 function showCharacterLibrary() {
     saveCharacter();
     renderCharacterLibrary();
+    libraryStatus();
 
     characterLibraryScreen.hidden = false;
     returnToCharactersButton.hidden = true;
@@ -3650,7 +3652,19 @@ let privateLibrary = [];
 let builtInLibrary = [];
 let libraryLoadError = false;
 const templateKey = x => x.type+":"+x.name.toLowerCase();
-function allSkillTemplates(){ return [...new Map([...builtInLibrary,...privateLibrary].map(x=>[templateKey(x),x])).values()]; }
+function sharedCustomTemplates(){
+    const entries = [...privateLibrary];
+    for (const crawler of characterLibrary.characters) {
+        for (const skill of crawler.skills || []) {
+            if (skill.source !== "Custom*" || !skill.name || !["Skill","Spell"].includes(skill.type)) continue;
+            const entry = {name:skill.name,type:skill.type,source:"Custom*",stat:skill.stat || ""};
+            for (const key of [...libraryDetailKeys,"aliases"]) if (skill[key] !== undefined) entry[key] = structuredClone(skill[key]);
+            entries.push(entry);
+        }
+    }
+    return [...new Map(entries.map(x=>[templateKey(x),x])).values()];
+}
+function allSkillTemplates(){ return [...new Map([...builtInLibrary,...sharedCustomTemplates()].map(x=>[templateKey(x),x])).values()]; }
 try { privateLibrary = JSON.parse(localStorage.getItem(libraryKey) || "[]"); if (!Array.isArray(privateLibrary)) privateLibrary = []; } catch (_) {}
 function installLibrarySearch(id, edit) {
     const field = document.getElementById(id);
@@ -3683,7 +3697,8 @@ function installLibrarySearch(id, edit) {
 }
 installLibrarySearch("skillName",false); installLibrarySearch("editSkillName",true);
 const libraryInput = document.getElementById("privateLibraryInput");
-function libraryStatus(){document.getElementById("privateLibraryStatus").textContent=(libraryLoadError ? "RAW library failed to load" : builtInLibrary.length ? builtInLibrary.length+" built-in templates" : "Loading RAW library…")+" · "+privateLibrary.length+" imported";}
+function libraryStatus(){document.getElementById("privateLibraryStatus").textContent=(libraryLoadError ? "RAW library failed to load" : builtInLibrary.length ? builtInLibrary.length+" built-in templates" : "Loading RAW library…")+" · "+sharedCustomTemplates().length+" custom templates";}
+document.getElementById("privateLibraryImport").onclick=()=>libraryInput.click();
 libraryInput.addEventListener("change",async()=>{
     try {
         const merged = new Map(privateLibrary.map(x=>[x.type+":"+x.name.toLowerCase(),x]));
@@ -3695,13 +3710,14 @@ libraryInput.addEventListener("change",async()=>{
         const next=[...merged.values()]; localStorage.setItem(libraryKey,JSON.stringify(next)); privateLibrary=next; libraryStatus();
     }catch(e){alert("Library import failed: "+e.message);}finally{libraryInput.value="";}
 });
-document.getElementById("privateLibraryExport").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(privateLibrary,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="dcc-private-library.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+document.getElementById("privateLibraryExport").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(sharedCustomTemplates(),null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="dcc-custom-library.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 libraryStatus();
+var refreshSharedLibraryStatus = libraryStatus;
 
 async function loadBuiltInLibrary(){
   try {
     const groups = await Promise.all(["raw-skills.json","raw-spells.json"].map(async name=>{
-      const response = await fetch("libraries/"+name+"?v=0131");
+      const response = await fetch("libraries/"+name+"?v=0132");
       if(!response.ok) throw new Error(name+": "+response.status);
       const entries=await response.json();
       if(!Array.isArray(entries)||entries.some(x=>!x||typeof x.name!=="string"||!["Skill","Spell"].includes(x.type))) throw new Error("Invalid RAW library");

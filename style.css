@@ -1906,3 +1906,8 @@ main { position:relative; }
 .dying-actions button:disabled { opacity:.45; cursor:default; }
 
 .library-results {display:grid; gap:4px; margin-top:4px;} .library-results[hidden]{display:none;} .library-results button{text-align:left;white-space:normal;}
+
+.shared-skill-library { margin: 28px auto 0; padding-top: 20px; border-top: 1px solid #555; text-align:center; }
+.shared-skill-library h2 { font-size: 18px; margin: 0 0 8px; }
+.shared-skill-library p { color: #ccc; margin: 0 0 12px; }
+.shared-skill-library .library-transfer-actions { margin-top: 0; }
