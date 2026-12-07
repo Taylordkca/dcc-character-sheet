@@ -1895,3 +1895,12 @@ main { position:relative; }
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   select, textarea { font-size: 16px !important; }
 }
+
+/* v1.2.9 Dying */
+#healthBlocks[hidden], #dyingPanel[hidden], #dyingHint[hidden] { display:none !important; }
+#dyingHint { color:#b51e2c; font-size:13px; font-weight:bold; margin:0 0 8px; }
+#dyingBlocks { display:flex; gap:4px; }
+#dyingBlocks span { flex:1; min-height:45px; display:grid; place-items:center; border:2px solid #222; background:#eee; font-weight:bold; }
+#dyingBlocks span.active { background:#b51e2c; color:white; }
+.dying-actions { display:flex; gap:8px; margin-top:8px; }
+.dying-actions button:disabled { opacity:.45; cursor:default; }

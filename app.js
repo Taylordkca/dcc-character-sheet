@@ -51,6 +51,8 @@ function createBlankCharacter() {
         },
 resources: {
     healthPercent: 100,
+    dyingRemaining: null,
+    dyingMax: null,
     currentMana: ""
 },
         skills: [],
@@ -144,6 +146,16 @@ function prepareCharacter(data) {
 
     if (data.resources.healthPercent === undefined) {
         data.resources.healthPercent = 100;
+    }
+
+    const r = data.resources;
+    if (r.dyingRemaining == null || !Number.isFinite(Number(r.dyingRemaining))) {
+        r.dyingRemaining = null;
+        r.dyingMax = null;
+    } else {
+        r.dyingRemaining = Math.max(0, Math.min(10, Math.floor(Number(r.dyingRemaining))));
+        r.dyingMax = Math.max(1, r.dyingRemaining, Math.min(10, Math.floor(Number(r.dyingMax) || 1)));
+        r.healthPercent = 0;
     }
 
     if (data.resources.currentMana === undefined) {
@@ -390,6 +402,25 @@ function updateResources() {
     });
 
 
+    const dying = character.resources.dyingRemaining;
+    const isDying = dying != null;
+    document.getElementById("healthBlocks").hidden = isDying;
+    document.getElementById("dyingHint").hidden = isDying || Number(healthPercent) !== 10;
+    document.getElementById("dyingPanel").hidden = !isDying;
+    if (isDying) {
+        document.getElementById("currentHealthDisplay").textContent = dying === 0 ? "DEAD" : "DYING " + dying;
+        document.getElementById("hbRemaining").textContent = "0";
+        const blocks = document.getElementById("dyingBlocks");
+        blocks.replaceChildren();
+        for (let i = 1; i <= character.resources.dyingMax; i++) {
+            const block = document.createElement("span");
+            block.textContent = i;
+            block.className = i <= dying ? "active" : "";
+            blocks.appendChild(block);
+        }
+        document.getElementById("dyingDecrease").disabled = dying === 0;
+    }
+
     // ----- MANA -----
 
     const enhancedInt =
@@ -467,12 +498,34 @@ healthButtons.forEach(button => {
 
     button.addEventListener("click", function () {
 
-        character.resources.healthPercent =
-            Number(button.dataset.health);
+        const r = character.resources;
+        if (r.dyingRemaining != null) return;
+        const target = Number(button.dataset.health);
+        if (target === 10 && Number(r.healthPercent) === 10) {
+            r.dyingMax = Math.max(1, getStatMod(character.stats.constitution.enhanced) || 1);
+            r.dyingRemaining = r.dyingMax;
+            r.healthPercent = 0;
+        } else {
+            r.healthPercent = target;
+        }
 
         updateResources();
         saveCharacter();
     });
+});
+// ------------------------------------
+// Dying controls (v1.2.9)
+document.getElementById("dyingDecrease").addEventListener("click", () => {
+    const r = character.resources;
+    if (r.dyingRemaining == null || r.dyingRemaining === 0) return;
+    r.dyingRemaining--;
+    updateResources(); saveCharacter();
+});
+document.getElementById("dyingHeal").addEventListener("click", () => {
+    const r = character.resources;
+    if (r.dyingRemaining == null) return;
+    r.dyingRemaining = null; r.dyingMax = null; r.healthPercent = 10;
+    updateResources(); saveCharacter();
 });
 // ------------------------------------
 // SKILLS & SPELLS - VERSION 0.5
@@ -3567,6 +3620,8 @@ function expandSheetSection12(key) {
     const validMax = character.stats.intelligence.enhanced !== "" && Number.isFinite(max) && max >= 0;
     const current = Math.max(0, Number(character.resources.currentMana) || 0);
     const heal = kind === "long" ? 100 : kind === "short" ? 50 : 10;
+    character.resources.dyingRemaining = null;
+    character.resources.dyingMax = null;
     character.resources.healthPercent = kind === "long" ? 100 : Math.min(100, Math.max(0, Number(character.resources.healthPercent) || 0) + heal);
     if(validMax) {
       const gain = kind === "long" ? max : kind === "short" ? Math.max(10, max / 2) : 5;
