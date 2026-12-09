@@ -53,7 +53,7 @@
       "Slashing"
     ],
     "aliases": [],
-    "description": "AI Favor: 1 Base Damage: 1d4 + STR Slashing",
+    "description": "Base Damage: 1d4 + STR Slashing",
     "rank5": "+1d4 base damage",
     "rank10": "+1d4 base damage",
     "rank15": "+2d4 base damage",
@@ -94,7 +94,7 @@
       "Bludgeoning"
     ],
     "aliases": [],
-    "description": "AI Favor: 1 Pick up something and smack someone else with it. That object must weigh at least one pound and can’t weigh more than your STR in pounds. Base Damage: 1d4 + STR Bludgeoning",
+    "description": "Pick up something and smack someone else with it. That object must weigh at least one pound and can’t weigh more than your STR in pounds. Base Damage: 1d4 + STR Bludgeoning",
     "rank5": "+1d4 base damage, and you can throw the item (using this Skill) up to a range of Rank ×5 feet.",
     "rank10": "+1d4 base damage, and you roll your first Attack each combat with Advantage due to the unexpected nature of your Attacks.",
     "rank15": "+1d4 base damage",
@@ -115,7 +115,7 @@
       "Bludgeoning"
     ],
     "aliases": [],
-    "description": "Limitations: Requires two hands to wield. Base Damage: 1d10 + STR Bludgeoning",
+    "description": "Base Damage: 1d10 + STR Bludgeoning",
     "rank5": "+1d10 base damage",
     "rank10": "+1d10 base damage",
     "rank15": "+1d10 base damage, and the target (of your size or smaller) is pushed 15 feet.",
@@ -156,7 +156,7 @@
       "Piercing"
     ],
     "aliases": [],
-    "description": "AI Favor: 1 Base Damage: 1d4 + STR Piercing",
+    "description": "Base Damage: 1d4 + STR Piercing",
     "rank5": "+1d4 base damage, and this Attack deals Armor-Piercing damage (ignores DR).",
     "rank10": "+1d4 base damage, and you can throw this weapon (using this Skill) up to a range of Rank × 5 feet.",
     "rank15": "+1d4 base damage, and Attacks targeting the back of a foe deal ×2 damage.",
@@ -217,7 +217,7 @@
       "Bludgeoning"
     ],
     "aliases": [],
-    "description": "AI Favor: 1 (only if no Damage Effect is used) Choose the Powerful Strike or Smush Damage Effect (if you wish) before rolling to hit. Base Damage: 1d4 + STR Bludgeoning",
+    "description": "Choose the Powerful Strike or Smush Damage Effect (if you wish) before rolling to hit. Base Damage: 1d4 + STR Bludgeoning",
     "rank5": "+1d4 base damage",
     "rank10": "+1d4 base damage",
     "rank15": "+1d4 base damage, and the target gains the Sore as Shit Debuff.",
@@ -238,7 +238,7 @@
       "Bludgeoning"
     ],
     "aliases": [],
-    "description": "AI Favor: 1 (only if no Damage Effect is used) Limitations: On Success, you lose 1 Health Bar slot. Choose the Skullcracker or Powerful Strike Damage Effect (if you wish) before rolling to hit. Base Damage: 1d4 + CON Bludgeoning",
+    "description": "Choose the Skullcracker or Powerful Strike Damage Effect (if you wish) before rolling to hit. Base Damage: 1d4 + CON Bludgeoning",
     "rank5": "+1d4 base damage, and you don’t take any damage from your own Attack.",
     "rank10": "+1d4 base damage, and add 1 Rank damage die.",
     "rank15": "+1d4 base damage, and the target gains the Woozy Debuff.",
@@ -260,7 +260,7 @@
       "Bludgeoning"
     ],
     "aliases": [],
-    "description": "AI Favor: 2 (only if no Damage Effect is used) Choose the Dirty Fighting, Iron Punch, or Powerful Strike Damage Effect (if you wish) before rolling to hit. Base Damage: 1d2 + STR Bludgeoning",
+    "description": "Choose the Dirty Fighting, Iron Punch, or Powerful Strike Damage Effect (if you wish) before rolling to hit. Base Damage: 1d2 + STR Bludgeoning",
     "rank5": "+2d2 base damage",
     "rank10": "+1d2 base damage",
     "rank15": "+1d2 base damage, and you may make an extra free Attack with Disadvantage.",
@@ -281,7 +281,7 @@
       "Bludgeoning"
     ],
     "aliases": [],
-    "description": "AI Favor: 1 Limitations: Cannot choose a Damage Effect. Every crawler starts out with this Skill. This is a mixture of all strikes, so call it what you will when you Attack. Base Damage: 1d4 + STR Bludgeoning",
+    "description": "Every crawler starts out with this Skill. This is a mixture of all strikes, so call it what you will when you Attack. Base Damage: 1d4 + STR Bludgeoning",
     "rank5": "+1d4 base damage",
     "rank10": "+1d4 base damage",
     "rank15": "+2d4 base damage",
@@ -305,7 +305,7 @@
     "aliases": [
       "Wrasslin'"
     ],
-    "description": "AI Favor: 1 (only if no Damage Effect is used) Limitations: Requires two hands to wield. Choose the Choke Out, Dirty Fighting, or Toss Damage Effect (if you wish) before rolling to hit. On Success, the target gains the Held Debuff. Held foes continue to be Held until they spend an Action to attempt escape (Mobs may use their Move Action). To prevent such an escape, you must use an Action as an Interrupt and succeed in a Wrasslin’ STR-Opposed Skill Check. Base Damage: 1d4 + STR Bludgeoning",
+    "description": "Choose the Choke Out, Dirty Fighting, or Toss Damage Effect (if you wish) before rolling to hit. On Success, the target gains the Held Debuff. Held foes continue to be Held until they spend an Action to attempt escape (Mobs may use their Move Action). To prevent such an escape, you must use an Action as an Interrupt and succeed in a Wrasslin’ STR-Opposed Skill Check. Base Damage: 1d4 + STR Bludgeoning",
     "rank5": "You may maintain the Held Debuff at no Action cost if you wish, but your Skill Check to prevent escape is made with Disadvantage.",
     "rank10": "+1d4 base damage",
     "rank15": "+1d4 base damage",
@@ -380,7 +380,7 @@
       "Passive"
     ],
     "aliases": [],
-    "description": "Cooldown: 30 hours Multiply your base damage dice result by your Rank in this Skill, then add your modifiers and buffs.",
+    "description": "Multiply your base damage dice result by your Rank in this Skill, then add your modifiers and buffs.",
     "rank5": "The cooldown is 10 hours.",
     "rank10": "The cooldown is 5 hours.",
     "rank15": "The cooldown is 2 hours.",
@@ -417,7 +417,7 @@
       "Passive"
     ],
     "aliases": [],
-    "description": "Limitations: You can only apply this Damage Effect to targets with 20% Health Bar or less. Cooldown: Once per round. You deal ×2 the total damage.",
+    "description": "You deal ×2 the total damage.",
     "rank5": "Smush activates at 30% Health Bar or less and deals ×3 the total damage.",
     "rank10": "This skill has no cooldown.",
     "rank15": "Smush activates at 40% Health Bar or less and deals ×4 the total damage.",
@@ -456,7 +456,7 @@
       "Piercing"
     ],
     "aliases": [],
-    "description": "Range: 100 feet Limitations: Requires two hands to wield. Each Attack requires proper ammunition. Base Damage: 1d6 + STR Piercing",
+    "description": "Base Damage: 1d6 + STR Piercing",
     "rank5": "+1d6 base damage",
     "rank10": "+1d6 base damage, and add 1 Rank damage die.",
     "rank15": "+1d6 base damage, and the target gains the Blood Trail Debuff.",
@@ -477,7 +477,7 @@
       "Piercing"
     ],
     "aliases": [],
-    "description": "Range: 50 feet Limitations: Requires two hands to wield. Each Attack requires proper ammunition. Cooldown: Once per round. Base Damage: 1d8 Piercing",
+    "description": "Base Damage: 1d8 Piercing",
     "rank5": "+1d8 base damage",
     "rank10": "+1d8 base damage, and the target gains the Blood Trail Debuff.",
     "rank15": "+1d8 base damage, and the range is 100 feet.",
@@ -499,7 +499,7 @@
       "Piercing"
     ],
     "aliases": [],
-    "description": "Range: 150 feet Limitations: Each Attack requires proper ammunition. Spend one Action to reload after a Major Fail or worse. Base Damage: 1d8 Piercing",
+    "description": "Base Damage: 1d8 Piercing",
     "rank5": "+1d8 base damage",
     "rank10": "+1d8 base damage",
     "rank15": "+1d8 base damage, and the target gains the Staggered Debuff.",
@@ -520,7 +520,7 @@
       "Piercing"
     ],
     "aliases": [],
-    "description": "Range: 40 feet Base Damage: 1d8 + STR Piercing",
+    "description": "Base Damage: 1d8 + STR Piercing",
     "rank5": "+1d8 base damage",
     "rank10": "+1d8 base damage, and this attack deals Armor-Piercing damage (ignores DR).",
     "rank15": "+1d8 base damage, and its range increases by your Strength score in feet.",
@@ -540,7 +540,7 @@
       "Piercing"
     ],
     "aliases": [],
-    "description": "Range: 30 feet Limitations: Requires two hands to wield. Each Attack requires proper ammunition. Spend one Action to reload after a Major Fail or worse. Base Damage: 1d10 Piercing",
+    "description": "Base Damage: 1d10 Piercing",
     "rank5": "+1d10 base damage",
     "rank10": "+1d10 base damage",
     "rank15": "+1d10 base damage, +5ft Splash",
@@ -561,7 +561,7 @@
       "Piercing"
     ],
     "aliases": [],
-    "description": "Range: 30 feet AI Favor: 1 Base Damage: 1d4 + STR Piercing",
+    "description": "Base Damage: 1d4 + STR Piercing",
     "rank5": "+1d4 base damage, and the range is 40 feet.",
     "rank10": "+1d4 base damage, and you may make an extra free attack with Disadvantage.",
     "rank15": "+1d4 base damage, and you may make an extra free attack with Disadvantage.",
@@ -582,7 +582,7 @@
       "Bludgeoning"
     ],
     "aliases": [],
-    "description": "Range: 30 feet AI Favor: 2 Limitations: Requires two hands to wield. Base Damage: 1d2 + STR Bludgeoning",
+    "description": "Base Damage: 1d2 + STR Bludgeoning",
     "rank5": "+1d2 base damage, and its range increases by your Strength score in feet.",
     "rank10": "+1d2 base damage, and add 1 Rank damage die.",
     "rank15": "+1d2 base damage, and add 1 Rank damage die.",
@@ -604,7 +604,7 @@
       "Bludgeoning"
     ],
     "aliases": [],
-    "description": "You start with a shepherd’s crook but soon have more tricks up your dirty sleeves. Range: 10 feet AI Favor: 1 Limitations: Requires two hands to wield. Base Damage: 1d4 + STR Bludgeoning",
+    "description": "You start with a shepherd’s crook but soon have more tricks up your dirty sleeves. Base Damage: 1d4 + STR Bludgeoning",
     "rank5": "+1d4 base damage and you may slide the target 5 feet",
     "rank10": "+1d4 base damage, and you may use this skill to make a Sling attack with a range of 50 feet, but using DEX to hit.",
     "rank15": "+1d4 base damage, and the target gains the Take Down Debuff.",
@@ -626,7 +626,7 @@
       "Piercing"
     ],
     "aliases": [],
-    "description": "Range: 10 feet Limitations: Must be mounted to use. Cannot be used in conjunction with Attack of Opportunity or Zone of Control Skills. Base Damage: 1d12 + STR Piercing",
+    "description": "Base Damage: 1d12 + STR Piercing",
     "rank5": "+1d12 base damage",
     "rank10": "+1d12 base damage, and +1 damage for every 10 feet your mount Moved this turn.",
     "rank15": "+1d12 base damage, and +X damage, where X is the size of your mount.",
@@ -647,7 +647,7 @@
       "Piercing"
     ],
     "aliases": [],
-    "description": "Range: 10 feet Limitations: Requires two hands to wield. Base Damage: 1d8 + STR Piercing",
+    "description": "Base Damage: 1d8 + STR Piercing",
     "rank5": "+1d8 base damage",
     "rank10": "+1d8 base damage, and +1 Rank in the Zone of Control Skill.",
     "rank15": "+1d8 base damage, and +1 Rank in the Zone of Control Skill.",
@@ -668,7 +668,7 @@
       "Bludgeoning"
     ],
     "aliases": [],
-    "description": "Range: 10 feet Limitations: Requires two hands to wield. Base Damage: 1d6 + STR Bludgeoning",
+    "description": "Base Damage: 1d6 + STR Bludgeoning",
     "rank5": "+1d6 base damage",
     "rank10": "+1d6 base damage, and you gain a +1 Evade Buff.",
     "rank15": "+1d6 base damage, and you gain a +1 Evade Buff.",
@@ -704,7 +704,7 @@
       "Passive"
     ],
     "aliases": [],
-    "description": "Limitations: This Skill is used only in conjunction with Ranged Attacks. Mark this Skill for Advancement only when applying its Ranks to such an Attack. You are skilled at targeting vital body parts to deal additional damage. When making a Ranged Attack, you can add your Ranks in this Skill to your Attack Skill Check if you choose to make the Check with Disadvantage. On Success, add 1d4 to the damage.",
+    "description": "You are skilled at targeting vital body parts to deal additional damage. When making a Ranged Attack, you can add your Ranks in this Skill to your Attack Skill Check if you choose to make the Check with Disadvantage. On Success, add 1d4 to the damage.",
     "rank5": "+1d4 damage",
     "rank10": "+1d4 base damage",
     "rank15": "+1d4 base damage",
@@ -786,7 +786,7 @@
       "Interrupt"
     ],
     "aliases": [],
-    "description": "Limitations: Requires a single-handed melee weapon with a range no greater than 5 feet. When a foe moves out of a space adjacent to you (except via a Step), you may spend an Action to make an Attack Action as an Interrupt against that foe. On Success, roll damage and apply any other effects from the Attack!",
+    "description": "When a foe moves out of a space adjacent to you (except via a Step), you may spend an Action to make an Attack Action as an Interrupt against that foe. On Success, roll damage and apply any other effects from the Attack!",
     "rank5": "If the foe moves into another space adjacent to you, they must stop.",
     "rank10": "A foe using their Step no longer prevents this ability.",
     "rank15": "Roll the Attack Skill Check with Advantage.",
@@ -803,7 +803,7 @@
       "INT"
     ],
     "aliases": [],
-    "description": "Limitations: Compensated Anarchist Class Only You are skilled at neutralizing and deconstructing traps without the use of a Sapper’s Table. Triggering mechanisms are quite valuable. Time required to neutralize a trap is 10 minutes. Time required to deconstruct it is 1 hour. Make an Unopposed Skill Check. On Success, you successfully take apart the trap and can repurpose it.",
+    "description": "You are skilled at neutralizing and deconstructing traps without the use of a Sapper’s Table. Triggering mechanisms are quite valuable. Time required to neutralize a trap is 10 minutes. Time required to deconstruct it is 1 hour. Make an Unopposed Skill Check. On Success, you successfully take apart the trap and can repurpose it.",
     "rank5": "You can identify when the trap was placed. Time required to neutralize a trap is 5 minutes.",
     "rank10": "You can identify when the trap was created. Time required to deconstruct a trap is 30 minutes.",
     "rank15": "You can identify the designer of the trap. Time required to deconstruct a trap is 15 minutes.",
@@ -952,7 +952,7 @@
       "CHA"
     ],
     "aliases": [],
-    "description": "Limitations: Former Child Actor Class Only. Rank increases by 1 when descending to a new floor only. At the start of each floor, choose a new Class from a random list of three provided by the GM. You gain a random assortment of the new Class’s abilities for the remainder of the current floor, while keeping your current ones. For each bullet point line item in the new Class description, roll 1d2. On a 2, you gain the listed abilities.",
+    "description": "At the start of each floor, choose a new Class from a random list of three provided by the GM. You gain a random assortment of the new Class’s abilities for the remainder of the current floor, while keeping your current ones. For each bullet point line item in the new Class description, roll 1d2. On a 2, you gain the listed abilities.",
     "rank5": "The random Classes increase in rarity and power based on the crawler’s Stats and Level.",
     "rank10": "Skill Ranks gained in any newly-granted Skills persist from floor to floor, but the starting Ranks of those Skills are lost.",
     "rank15": "You choose the Class from any available.",
@@ -1003,7 +1003,7 @@
       "CON"
     ],
     "aliases": [],
-    "description": "Limitation: This Limited Skill can only be learned via a Race, Class, or item. Mark the skill for advancement until you reach Rank 5. After that, Ranks in this Skill only increase by magical means and training. Cooldown: Once per scene When an Attack would drop you to 0% Health Bar, roll an Unopposed Skill Check. On Success, drop to 10% instead.",
+    "description": "Limitation: This Limited Skill can only be learned via a Race, Class, or item. Mark the skill for advancement until you reach Rank 5. After that, Ranks in this Skill only increase by magical means and training. When an Attack would drop you to 0% Health Bar, roll an Unopposed Skill Check. On Success, drop to 10% instead.",
     "rank5": "No Skill Check required anymore.",
     "rank10": "The crawler’s Health Bar is unaffected by damage that would drop them to 0%.",
     "rank15": "Cooldown is twice per scene. When it triggers, the crawler heals to 100% and has +Rank DR until the end of the next round of combat.",
@@ -1085,7 +1085,7 @@
       "Passive"
     ],
     "aliases": [],
-    "description": "Limitations: Ranks in this Skill only increase by magical means. You can sort your HUD’s Inventory by item value. The actual gold value is not displayed.",
+    "description": "You can sort your HUD’s Inventory by item value. The actual gold value is not displayed.",
     "rank5": "Your Inventory is tabbed to sort your items by type, and it includes a history tab that tracks your item usage and any former owners of an item.",
     "rank10": "You can determine what type of loot box the item would have come from.",
     "rank15": "Whenever you add a new item to your Inventory, the gold value of that item is displayed.",
@@ -1234,7 +1234,7 @@
       "Passive"
     ],
     "aliases": [],
-    "description": "Limitations: Ranks in this Skill only advance by magical means. Your HUD reveals hidden doors and passages, unless those passages were crafted by someone with more Ranks in Fabricate or Engineering than you have in this Skill or the passage is entirely natural.",
+    "description": "Your HUD reveals hidden doors and passages, unless those passages were crafted by someone with more Ranks in Fabricate or Engineering than you have in this Skill or the passage is entirely natural.",
     "rank5": "You have access to system-concealed displays and the Dungeon Locator. Holographic signs pop up in your HUD, displaying insider information like signs at a zoo. Includes arrows toward City and stronger Bosses.",
     "rank10": "You are able to read hidden sigils (glowing blue circles) used by the showrunners to direct the movement of Mobs.",
     "rank15": "You are able to read hidden messages and redactions in dungeon documents.",
@@ -1267,7 +1267,7 @@
       "INT"
     ],
     "aliases": [],
-    "description": "Limitations: Cannot create things with moving parts, fluids, or chemicals. Use this Skill to make generic, mundane items with no inherent bonuses wholly out of Misc. Junk, but your GM can give them situational bonuses. Examples include a ladder, a 50ft rope, or a ceramic pot to store napalm. For items with moving parts, see the Engineering Skill above instead. See Crafting, p. 221. Make an Unopposed Skill Check. On Success, you create the item.",
+    "description": "Use this Skill to make generic, mundane items with no inherent bonuses wholly out of Misc. Junk, but your GM can give them situational bonuses. Examples include a ladder, a 50ft rope, or a ceramic pot to store napalm. For items with moving parts, see the Engineering Skill above instead. See Crafting, p. 221. Make an Unopposed Skill Check. On Success, you create the item.",
     "rank5": "Choose a mundane item to specialize in. You have Advantage when creating that item.",
     "rank10": "You may craft your specialty item with a +1 bonus level enchantment.",
     "rank15": "You may craft your specialty item with up to +2 bonus level enchantment, and it takes half the time.",
@@ -1284,7 +1284,7 @@
       "Passive"
     ],
     "aliases": [],
-    "description": "Limitations: Ranks in this Skill only increase by magical means. Your HUD displays other crawlers within 1,000 feet of you. They are designated with a blue dot.",
+    "description": "Your HUD displays other crawlers within 1,000 feet of you. They are designated with a blue dot.",
     "rank5": "The area in which you can detect other crawlers increases to 5 miles.",
     "rank10": "The area in which you can detect other crawlers increases to 10 miles.",
     "rank15": "You can input a specific crawler’s name and learn their exact location anywhere in the dungeon.",
@@ -1301,7 +1301,7 @@
       "Passive"
     ],
     "aliases": [],
-    "description": "Limitations: Ranks in this Skill only increase by magical means and training. Traps within 5 feet of you appear on your HUD one second prior to triggering the trap, which is often too late to react.",
+    "description": "Traps within 5 feet of you appear on your HUD one second prior to triggering the trap, which is often too late to react.",
     "rank5": "Traps appear on your HUD up to 5 seconds before they are triggered.",
     "rank10": "Traps within 10 feet of you appear on your HUD as you approach them.",
     "rank15": "Traps within 15 feet of you appear on your HUD as you approach them.",
@@ -1318,7 +1318,7 @@
       "INT"
     ],
     "aliases": [],
-    "description": "Limitations: After you treat someone, you can’t treat them again until they complete a Short or Long Rest. Give minor medical aid to yourself or someone else. Make an Unopposed Skill Check. On Success, the patient regains 1 Health Bar slot. Each higher degree of Success heals 1 additional slot.",
+    "description": "Give minor medical aid to yourself or someone else. Make an Unopposed Skill Check. On Success, the patient regains 1 Health Bar slot. Each higher degree of Success heals 1 additional slot.",
     "rank5": "If you spend 5 minutes, the patient also heals a Minor Injury Debuff.",
     "rank10": "If you spend 10 minutes, the patient also heals a Long-Term Minor Injury Debuff.",
     "rank15": "The patient regains 1 additional Health Bar slot. If you spend 15 minutes, the patient also heals a Major Injury Debuff.",
@@ -1335,7 +1335,7 @@
       "INT"
     ],
     "aliases": [],
-    "description": "Limitations: This Limited Skill can only be learned via a Race, Class, or item. Requires an Engine Stand attachment to an Engineering Table (2,000 gold). You are proficient at building high-performance engines, using the rules of Crafting (see p. 221). Each +5ft Move is a +1 Bonus Level at the default “10 + Bonus Level ×4” Difficulty. The time it takes and Misc. Junk required uses the rules of crafting mundane items. On Success, you have successfully built a custom engine.",
+    "description": "You are proficient at building high-performance engines, using the rules of Crafting (see p. 221). Each +5ft Move is a +1 Bonus Level at the default “10 + Bonus Level ×4” Difficulty. The time it takes and Misc. Junk required uses the rules of crafting mundane items. On Success, you have successfully built a custom engine.",
     "rank5": "You are able to add accessories to vehicles or even build your own custom vehicles. Use the rules of Engineering for crafting such things, but use this Skill and there are no bonus level limits to your custom-crafted items.",
     "rank10": "Each +10ft Move is a +1 Bonus Level. You may use this Skill as a Repair Skill (see p. 197) when fixing engines.",
     "rank15": "Cut the time required to craft engines and vehicles you build around your engines in half.",
@@ -1368,7 +1368,7 @@
       "CHA"
     ],
     "aliases": [],
-    "description": "Limitations: This Skill doesn’t work on crawlers, Bosses, or Elites. You can only make a Skill Check against individuals, not groups. When you encounter an NPC or Mob that is not immediately hostile or attacking, make an INT-Opposed Skill Check. On Success, the Mob approaches with wary curiosity.",
+    "description": "When you encounter an NPC or Mob that is not immediately hostile or attacking, make an INT-Opposed Skill Check. On Success, the Mob approaches with wary curiosity.",
     "rank5": "A Mob that is lower level than you won’t attack your party unless they are attacked by a member of your party.",
     "rank10": "A Mob that is up to double your level won’t attack your party unless they are attacked by you or an ally or your party is preventing them from completing their objective.",
     "rank15": "A group of Mobs of the same type up to double your level won’t attack your party unless they are attacked by a member of your party, or your party is preventing them from completing their objective.",
@@ -1434,7 +1434,7 @@
       "INT"
     ],
     "aliases": [],
-    "description": "Limitations: Requires an Infusion Station attachment on an Alchemy Table or Tier 3 Sapper’s Table. Use this Skill to infuse potion bonuses onto consumable items. One potion can infuse one item. You’ll either need to learn Alchemy so you can craft your own potions, or find potions to transfer to consumables. Example: Infuse a Hobgoblin Smoke Curtain with an Invisibility potion to create a Hobgoblin Disco Ball. See Crafting, p. 221. On Success, your consumable item now does more!",
+    "description": "Use this Skill to infuse potion bonuses onto consumable items. One potion can infuse one item. You’ll either need to learn Alchemy so you can craft your own potions, or find potions to transfer to consumables. Example: Infuse a Hobgoblin Smoke Curtain with an Invisibility potion to create a Hobgoblin Disco Ball. See Crafting, p. 221. On Success, your consumable item now does more!",
     "rank5": "One potion can infuse 2 items at once.",
     "rank10": "One potion can infuse 5 items at once.",
     "rank15": "One potion can infuse 10 items at once.",
@@ -1548,7 +1548,7 @@
       "DEX"
     ],
     "aliases": [],
-    "description": "Limitations: Roll with Disadvantage if you do not have the proper tools, unless it’s a crude lock. You spend the Floor number in minutes trying to pick the lock. Make an Unopposed Skill Check (more complex locks may have a higher Difficulty, as determined by the GM). If the lock was created by a named antagonist, this could be an INT-Opposed Skill Check instead. On Success, you pick the lock!",
+    "description": "You spend the Floor number in minutes trying to pick the lock. Make an Unopposed Skill Check (more complex locks may have a higher Difficulty, as determined by the GM). If the lock was created by a named antagonist, this could be an INT-Opposed Skill Check instead. On Success, you pick the lock!",
     "rank5": "You make no noise and leave no trace.",
     "rank10": "Each attempt takes half the time. You may alter the lock so that the key no longer works.",
     "rank15": "You don’t roll with Disadvantage if you lack the proper tools.",
@@ -1581,7 +1581,7 @@
       "CHA"
     ],
     "aliases": [],
-    "description": "Limitations: Does not work on members of your own party. Some items have a minimum price. You spend 5 minutes haggling over the price of items or negotiating to get what you want through compromise. Typically, haggling is done with an NPC merchant when you’re buying or selling items. If you haggle with other entities, you do so with Disadvantage. Make an INT-Opposed Skill Check. On Success, you increase or decrease the price 10% in your favor. If you’re not haggling, the opponent tentatively agrees to your terms.",
+    "description": "You spend 5 minutes haggling over the price of items or negotiating to get what you want through compromise. Typically, haggling is done with an NPC merchant when you’re buying or selling items. If you haggle with other entities, you do so with Disadvantage. Make an INT-Opposed Skill Check. On Success, you increase or decrease the price 10% in your favor. If you’re not haggling, the opponent tentatively agrees to your terms.",
     "rank5": "Your party members can also buy or sell at your newly-negotiated price.",
     "rank10": "Increase or decrease the price by an additional 10% in your favor.",
     "rank15": "Increase or decrease the price by an additional 15% in your favor.",
@@ -1598,7 +1598,7 @@
       "Passive"
     ],
     "aliases": [],
-    "description": "Limitations: Ranks in this Skill only increase by magical means and training. Your HUD map zooms out with a thought, the breadth of which is determined by a multiplier equal to your Rank. Example: Rank 4 means your map covers ×4 the standard area (1/4 of a square mile), which makes it extend to 1 mile around you.",
+    "description": "Your HUD map zooms out with a thought, the breadth of which is determined by a multiplier equal to your Rank. Example: Rank 4 means your map covers ×4 the standard area (1/4 of a square mile), which makes it extend to 1 mile around you.",
     "rank5": "You are notified when you are near a saferoom or stairwell.",
     "rank10": "You can see through your map while it is open in your HUD.",
     "rank15": "Mobs appear as red dots on your HUD map.",
@@ -1695,7 +1695,7 @@
       "INT"
     ],
     "aliases": [],
-    "description": "Limitations: For basic repairs to items with no moving parts, magical or not. After spending 2 hours, you can repair most simple items that are broken or damaged but not destroyed. Make an Unopposed Skill Check. On Success, you repair the item.",
+    "description": "After spending 2 hours, you can repair most simple items that are broken or damaged but not destroyed. Make an Unopposed Skill Check. On Success, you repair the item.",
     "rank5": "You can make repairs to things with moving parts.",
     "rank10": "You can make repairs in 1 hour.",
     "rank15": "You can rebuild a destroyed item.",
@@ -1745,7 +1745,7 @@
       "DEX"
     ],
     "aliases": [],
-    "description": "Limitations: For short bursts of running. For extended runs, use Endurance instead (p. 190). You don’t need to use this Skill if you’re running down a hallway to attack some Mobs. But if you’re racing, chasing, or need to get away from a ticking time bomb, this is the Skill you want. See Racing & Chasing, p. 73. Make an Unopposed Skill Check every minute, not every round. Add 1 to your result for every 10ft of Move you have. On Success, you succeed in the run.",
+    "description": "You don’t need to use this Skill if you’re running down a hallway to attack some Mobs. But if you’re racing, chasing, or need to get away from a ticking time bomb, this is the Skill you want. See Racing & Chasing, p. 73. Make an Unopposed Skill Check every minute, not every round. Add 1 to your result for every 10ft of Move you have. On Success, you succeed in the run.",
     "rank5": "You have a permanent +5ft Move Buff. Make a Check every 2 minutes.",
     "rank10": "You have an additional permanent +10ft Move Buff. Make a Check every 4 minutes.",
     "rank15": "You have an additional permanent +15ft Move Buff. Make a Check every 6 minutes.",
@@ -1762,7 +1762,7 @@
       "INT"
     ],
     "aliases": [],
-    "description": "Limitations: Salvage cannot be used with explosive devices. Salvage is the art of collecting useful items from things you have deconstructed or failed to properly craft. See Crafting, p. 221. Salvaging usually takes 1 hour to accomplish. At the end of that time, make an Unopposed Skill Check. On Success, you recover half of the important raw materials.",
+    "description": "Salvage is the art of collecting useful items from things you have deconstructed or failed to properly craft. See Crafting, p. 221. Salvaging usually takes 1 hour to accomplish. At the end of that time, make an Unopposed Skill Check. On Success, you recover half of the important raw materials.",
     "rank5": "Your Salvage Checks take 30 minutes.",
     "rank10": "On Success, you recover all of the important raw materials.",
     "rank15": "On a crafting Standard Fail or Near Miss, roll your crafting Check again with Advantage, with an additional 15-minute time expenditure.",
@@ -1779,7 +1779,7 @@
       "INT"
     ],
     "aliases": [],
-    "description": "Limitations: This Limited Skill can only be learned via a Race, Class, or item. You know your way around patches and love collecting them. Make an Unopposed Skill Check. On Success, you are able to identify a patch and its bonus level, if any.",
+    "description": "You know your way around patches and love collecting them. Make an Unopposed Skill Check. On Success, you are able to identify a patch and its bonus level, if any.",
     "rank5": "You can sew and iron patches onto clothing using this Skill.",
     "rank10": "You may use this as a crafting Skill, but crafting tables provide no bonuses. Enchanted patches are limited to one per Gear slot and do not take up Accessory slots. See Crafting, p. 221.",
     "rank15": "Your crafting Checks take half the time. Increase the bonus value of your enchantments with this Skill by 1, at no additional Difficulty or time to craft. Example: If you craft a +2 Strength patch, it becomes a +3 Strength patch.",
@@ -1797,7 +1797,7 @@
       "STR"
     ],
     "aliases": [],
-    "description": "Limitations: Requires you to be wielding a shield. Cannot be used against Area of Effect damage. A successful Shield Block still counts as “a hit crawler” or “a crawler who failed to Evade.” You’re one of those types. You like a big slab of wood or metal between you and the beasties. When you are attacked by a physical Attack, spend one Action to make a separate Shield Block Skill Check vs. the Mob’s “to hit” for each of the Attacks targeting you. If 3 physical Attacks are directed at you, roll this Skill Check 3 times. Where an Evade Check is called for, ask your GM if you can use this Skill. On Success, take half the damage before applying your DR. Your Shield takes a -1 DR penalty on a Major Fail; -2 on a Critical Fail. It breaks at 0 DR. However, a broken shield and lost DR can be Repaired.",
+    "description": "You’re one of those types. You like a big slab of wood or metal between you and the beasties. When you are attacked by a physical Attack, spend one Action to make a separate Shield Block Skill Check vs. the Mob’s “to hit” for each of the Attacks targeting you. If 3 physical Attacks are directed at you, roll this Skill Check 3 times. Where an Evade Check is called for, ask your GM if you can use this Skill. On Success, take half the damage before applying your DR. Your Shield takes a -1 DR penalty on a Major Fail; -2 on a Critical Fail. It breaks at 0 DR. However, a broken shield and lost DR can be Repaired.",
     "rank5": "You may also use this Skill against Spells and magical damage.",
     "rank10": "On a Critical Hit, you may make a Shield Bash Attack as a free melee-range Interrupt Attack (instead of Advantage on your next Attack) if you wish, dealing 3d6 base damage + STR Bludgeoning.",
     "rank15": "+1d6 Shield Bash damage. Further reduce the damage you would take by your STR Mod. Example: After halving 30 damage down to 15, your STR Mod of 5 reduces it to 10 damage.",
@@ -1847,7 +1847,7 @@
       "DEX"
     ],
     "aliases": [],
-    "description": "Limitations: You must be out of sight of all foes to begin this Check. Use this Skill if you want to move undetected or surprise a Mob. Make an INT-Opposed Skill Check. On Success before combat starts, you are unnoticed and gain 1 non-Attack Action. Don’t forget to take your 10ft Step! On Success in a non-combat situation, you remain unnoticed and can perform a Move Action with a 10ft Step as part of this Check.",
+    "description": "Use this Skill if you want to move undetected or surprise a Mob. Make an INT-Opposed Skill Check. On Success before combat starts, you are unnoticed and gain 1 non-Attack Action. Don’t forget to take your 10ft Step! On Success in a non-combat situation, you remain unnoticed and can perform a Move Action with a 10ft Step as part of this Check.",
     "rank5": "Your surprise Action can be an Attack with Advantage.",
     "rank10": "When other crawlers in your party roll this Skill untrained, they roll as normal (not with Disadvantage).",
     "rank15": "On a successful Surprise Check, you may also take a full Move and Step. If you Attack with your Surprise Action, deal ×2 the base damage dice.",
@@ -1896,7 +1896,7 @@
       "STR"
     ],
     "aliases": [],
-    "description": "Limitations: After 1 minute of Swimming (Success or Fail) or immediately on a Major Fail or worse, gain the Fatigued Debuff. Use this Skill when there are consequences for not swimming strongly or well rather than when you’re taking a casual swim. For instance, if you’re racing for your life, swimming against a strong current, or trying to get to shore to avoid a waterfall. In these cases, make an Unopposed Skill Check every 30 seconds. On Success, you swim well despite the danger. For swimming during combat, see Special Forms of Movement, p. 70.",
+    "description": "Use this Skill when there are consequences for not swimming strongly or well rather than when you’re taking a casual swim. For instance, if you’re racing for your life, swimming against a strong current, or trying to get to shore to avoid a waterfall. In these cases, make an Unopposed Skill Check every 30 seconds. On Success, you swim well despite the danger. For swimming during combat, see Special Forms of Movement, p. 70.",
     "rank5": "After 2 minutes of Swimming (Success or Fail), gain the Fatigued Debuff.",
     "rank10": "You can swim at your full Move rate as an Action, but you still can’t take a 10ft Step.",
     "rank15": "Make this Check every 5 minutes, and only gain the Fatigue Debuff on a Critical Fail.",
@@ -1913,7 +1913,7 @@
       "INT"
     ],
     "aliases": [],
-    "description": "Limitations: A crawler may attempt this Skill Check only once per combat. Your tactical mind and directions can spur your allies to victory. Choose one of the following combat disciplines: Attack, Damage, or Evade, and then make an Unopposed Skill Check. On Success, you and each member of your party gain a +1 bonus to Checks for the chosen discipline. Increase the bonus by +1 for each higher degree of Success.",
+    "description": "Your tactical mind and directions can spur your allies to victory. Choose one of the following combat disciplines: Attack, Damage, or Evade, and then make an Unopposed Skill Check. On Success, you and each member of your party gain a +1 bonus to Checks for the chosen discipline. Increase the bonus by +1 for each higher degree of Success.",
     "rank5": "If you observe the foes and battlefield for at least 5 minutes prior to combat, roll this Skill Check with Advantage.",
     "rank10": "After using this Skill during a combat, you roll 2d10 when you Call a Play (still choose one die).",
     "rank15": "The bonus applies to all three combat disciplines instead of just one.",
@@ -2011,7 +2011,7 @@
       "Passive"
     ],
     "aliases": [],
-    "description": "Limitations: You must be wielding a Reach weapon. Once per round, when an enemy enters a space adjacent to you for the first time, you may perform an Interrupt Attack against them at a cost of one Action. Make the Attack with Disadvantage.",
+    "description": "Once per round, when an enemy enters a space adjacent to you for the first time, you may perform an Interrupt Attack against them at a cost of one Action. Make the Attack with Disadvantage.",
     "rank5": "Your Attack is no longer made with Disadvantage.",
     "rank10": "The target is pushed 5 feet.",
     "rank15": "Make your Attack Skill Check with Advantage.",
