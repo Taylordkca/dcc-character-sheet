@@ -442,6 +442,7 @@ function updateResources() {
 
 function saveCharacter() {
 
+    applyLibraryRequests();
     // Keep the current character selected in the library.
     characterLibrary.activeId = character.id;
 
@@ -906,8 +907,13 @@ function getSelectedSkill() {
     );
 }
 
+function formatSkillName(value) {
+    const name = String(value || "").replace(/\*+$/, "").trim();
+    if (name !== name.toUpperCase()) return name;
+    return name.toLowerCase().replace(/\b[a-z]+\b/g, (w,i) => ["tk","wtf","ai","aoe","hp","hb","dr","dc","int","str","dex","con","cha"].includes(w) ? w.toUpperCase() : i && ["of","the","a","an","and","to","in","for","with","on"].includes(w) ? w : w[0].toUpperCase()+w.slice(1));
+}
 function getSkillDisplayName(skill) {
-    const name = (skill.name || "").replace(/\*+$/, "").trim();
+    const name = formatSkillName(skill.name);
 
     const isCustom =
         skill.source === "Custom*" ||
@@ -3717,7 +3723,7 @@ var refreshSharedLibraryStatus = libraryStatus;
 async function loadBuiltInLibrary(){
   try {
     const groups = await Promise.all(["raw-skills.json","raw-spells.json","custom-skills-spells.json"].map(async name=>{
-      const response = await fetch("libraries/"+name+"?v=0133");
+      const response = await fetch("libraries/"+name+"?v=0134");
       if(!response.ok) throw new Error(name+": "+response.status);
       const entries=await response.json();
       if(!Array.isArray(entries)||entries.some(x=>!x||typeof x.name!=="string"||!["Skill","Spell"].includes(x.type))) throw new Error("Invalid built-in library");
@@ -3729,3 +3735,24 @@ async function loadBuiltInLibrary(){
   libraryStatus();
 }
 loadBuiltInLibrary();
+
+// Library additions are queued separately from character saves.
+function applyLibraryRequests(){
+  for(const key of Object.keys(localStorage).filter(k=>k.startsWith("dcc-library-add:"))){
+    try {
+      const request=JSON.parse(localStorage.getItem(key));
+      const target=characterLibrary.characters.find(c=>c.id===request.characterId);
+      if(!target) continue;
+      const skill=request.skill;
+      if(!target.skills.some(x=>x.id===skill.id || (x.type===skill.type && String(x.name).replace(/\*+$/,"").trim().toLowerCase()===String(skill.name).replace(/\*+$/,"").trim().toLowerCase() && x.source===skill.source))) target.skills.push(skill);
+      localStorage.setItem(CHARACTER_LIBRARY_KEY,JSON.stringify(characterLibrary));
+      localStorage.removeItem(key);
+    } catch(e){console.error("Library addition failed",e);}
+  }
+}
+function receiveLibraryRequests(){applyLibraryRequests();renderSkills();renderCharacterLibrary();}
+window.addEventListener("storage",e=>{if(e.key?.startsWith("dcc-library-add:") && e.newValue) receiveLibraryRequests();});
+window.addEventListener("focus",receiveLibraryRequests);
+document.getElementById("browseLibrarySelect").onclick=()=>{saveCharacter();window.open("library.html","_blank");};
+document.getElementById("browseLibrarySheet").onclick=()=>{saveCharacter();window.open("library.html?character="+encodeURIComponent(character.id),"_blank");};
+receiveLibraryRequests();
